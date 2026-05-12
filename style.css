@@ -1,0 +1,103 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Orbitron', monospace;
+    transition: background 1s ease;
+}
+
+/* Fundo dinâmico conforme horário */
+body.manha {
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+}
+
+body.tarde {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+body.noite {
+    background: linear-gradient(135deg, #0c0c1d 0%, #111132 100%);
+}
+
+.container {
+    text-align: center;
+    padding: 50px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.saudacao {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+.relogio {
+    font-size: 120px;
+    font-weight: 700;
+    color: white;
+    text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.4);
+    letter-spacing: 10px;
+    margin-bottom: 30px;
+}
+
+.relogio span {
+    display: inline-block;
+    min-width: 150px;
+}
+
+.data-completa {
+    font-size: 24px;
+    color: white;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    opacity: 0.9;
+}
+
+/* Animação dos dois pontos piscando */
+.relogio span:nth-child(2),
+.relogio span:nth-child(4) {
+    animation: piscar 1s infinite;
+}
+
+@keyframes piscar {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .relogio {
+        font-size: 60px;
+    }
+
+    .saudacao {
+        font-size: 32px;
+    }
+
+    .data-completa {
+        font-size: 16px;
+    }
+
+    .relogio span {
+        min-width: 80px;
+    }
+}
